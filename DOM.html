@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking slots</title>
+    <style>
+        body{
+            background-color: grey;
+        }
+       
+        .park{
+            position: ;
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            width: px;
+        }
+    </style>
+</head>
+<body>
+    <div class="park">
+    <h2>Parking Slot allocation</h2>
+    <input type="text" id="name" placeholder="Enter Driver Name"><br><br>
+    <input type="text" id="vehicle" placeholder="Enter Vehicle number"><br><br>
+    
+    <select id="type">
+        <option>Select vehicle type</option>
+        <option id="two">Two Wheel Vehicle</options>
+        <option id="three">Three wheek Vehicle</options>
+        <option id="four">Four wheel vehicle</options>
+
+    </select><br><br>
+    <button onclick="allocateslot()">Allocate Slot</button>
+    
+    <p id="error" style="color: red;"></p>
+    <div id="result" style="color: ;"></div>
+
+</div>
+
+    <script>
+        function allocateslot(){
+            let name = document.getElementById("name").value;
+            let vehicle =document.getElementById("vehicle").value;
+            let type = document.getElementById("type").value;
+            if(name == "" || vehicle == "" || type == ""){
+                document.getElementById("error").innerHTML="Please fill all the details.";
+                document.getElementById("result").innerHTML="";
+
+            }else{
+                let slot = "p01";
+                document.getElementById("error").innerHTML="";
+                document.getElementById("result").innerHTML=
+                "<h4 >parking slot allocated successfully.</h4>"+"Driver Name : " + name + "<br>"+"Vehicle number : " + vehicle + "<br>"+"vehicle type : " + type + "<br>"+"Parking slot : " + slot + "<br>";
+            }
+        }
+    </script>
+</body>
+</html>
