@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        body{
+            background-color: bisque;
+        }
+        form {
+  width: 50%; /* Or a fixed width like 450px */
+  margin: 0 auto; /* Centers the block horizontally */
+  background-color: #f5f5f5;
+  padding: 10px;
+}
+    </style>
+</head>
+<body>
+    <h2 style="text-align: center;">Student Registration</h2>
+    <form action="login.html" method="post" onsubmit="return validateform()" >
+    <label>Student Name:</label><br>
+    <input type="text" placeholder="Enter Your Name" id="name"><br><br>
+     <label>Email Adress:</label><br>
+    <input type="email" placeholder="Enter Your Email" id="email"><br><br>
+     <label>Mobile Number:</label><br>
+    <input type="text" placeholder="Enter Mobile Nmuber" id="num"><br><br>
+     <label>Age:</label><br>
+    <input type="number" placeholder="Enter Your Age" id="age"><br><br>
+     <label>Password:</label><br>
+    <input type="password" placeholder="Enter password" id="password"><br><br>
+     <label>Confirm Password:</label><br>
+    <input type="password" placeholder="Enter Confirm password" id="cpassword"><br><br>
+    <button type="submit">Register</button>
+    </form>
+    <script>
+        function validateform(){
+           let name= document.getElementById("name").value;
+           let email= document.getElementById("email").value;
+           let number= document.getElementById("num").value;
+           let age= document.getElementById("age").value;
+           let password= document.getElementById("password").value;
+           let cpassword= document.getElementById("cpassword").value;
+            
+
+           if(name == "" && email == "" && number == "" && age == "" && password == "" && cpassword == ""){
+            alert("Please Enter All details");
+           }
+           let emailpatttern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+           if(!emailpatttern.test(email)){
+            alert("please enter valid email address");
+            return false;
+           }
+        }
+
+    </script>
+</body>
+</html>
