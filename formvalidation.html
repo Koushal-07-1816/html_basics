@@ -6,11 +6,11 @@
     <title>Form Validation</title>
     <style>
         body{
-            background-color: bisque;
+            background-color: white);
         }
         form {
-  width: 50%; /* Or a fixed width like 450px */
-  margin: 0 auto; /* Centers the block horizontally */
+  width: 50%;
+  margin: 0 auto;
   background-color: #f5f5f5;
   padding: 10px;
 }
@@ -33,26 +33,48 @@
     <input type="password" placeholder="Enter Confirm password" id="cpassword"><br><br>
     <button type="submit">Register</button>
     </form>
+    <p id="message"></p>
     <script>
-        function validateform(){
-           let name= document.getElementById("name").value;
-           let email= document.getElementById("email").value;
-           let number= document.getElementById("num").value;
-           let age= document.getElementById("age").value;
-           let password= document.getElementById("password").value;
-           let cpassword= document.getElementById("cpassword").value;
-            
+    function validateform(){
+       let name = document.getElementById("name").value.trim();
+       let email = document.getElementById("email").value.trim();
+       let number = document.getElementById("num").value.trim();
+       let age = document.getElementById("age").value.trim();
+       let password = document.getElementById("password").value.trim();
+       let cpassword = document.getElementById("cpassword").value.trim();
+        
+      
+       if(name == "" || email == "" || number == "" || age == "" || password == "" || cpassword == ""){
+           alert("Please Enter All details");
+           return false; 
+       }
 
-           if(name == "" && email == "" && number == "" && age == "" && password == "" && cpassword == ""){
-            alert("Please Enter All details");
-           }
-           let emailpatttern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-           if(!emailpatttern.test(email)){
-            alert("please enter valid email address");
-            return false;
-           }
-        }
+      
+       let emailpattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+       if(!emailpattern.test(email)){
+           alert("Please enter a valid email address");
+           return false; 
+       }
+       let numpattern = /^[0-9]{10}$/;
+       if(!numpattern.test(number)){
+        alert("Mobile number contains 10 numbers");
+        return false;
+       }
+       if(age === " || age<18  || age>60");
+       alert("Age must be between 18 and 60");
+       return false;
+    }
+    if(password.length<8){
+        alert("password must contains at least 8 characters");
+        return fasle;
 
-    </script>
+    }
+    if(cpassword !== password){
+        alert("Passwords do not match");
+        return fasle;
+    }
+    
+    
+</script>
 </body>
 </html>
